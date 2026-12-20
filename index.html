@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Винный сеанс — Иллюзион · ТЦСК</title>
+<meta name="claude:search" content="Мобильная дегустация вин в стиле немого кино для Томского центра современной культуры: чёрно-белые кадры киноплёнки с фотографиями бутылок, которые проявляются в цвете под пальцем, свайп кадра открывает титр «Как вам?», в конце — винное звание на киноафише. Похоже на старый синематограф с зерном, мерцанием и титрами в рамках модерна.">
+<meta name="description" content="Винный сеанс в «Иллюзионе»: смахивайте кадры, отвечайте на титры и получите своё винное звание.">
+<meta name="theme-color" content="#0A0A09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230A0A09%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%229%22 fill=%22none%22 stroke=%22%23ECEBE8%22 stroke-width=%222%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%222.5%22 fill=%22%23ECEBE8%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="fx" aria-hidden="true"><i class="fx__grain"></i><i class="fx__scratch"></i><i class="fx__scratch fx__scratch--2"></i><i class="fx__vignette"></i></div>
+
+<main class="stage" id="stage">
+
+  <!-- Ракорд: отсчёт 3-2-1 -->
+  <section class="leader" id="leader" aria-hidden="true">
+    <svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="130"/><circle cx="150" cy="150" r="100"/><path d="M150 0v300M0 150h300"/><path class="leader__sweep" id="sweep" d=""/></svg>
+    <b id="leader-n">3</b>
+  </section>
+
+  <!-- Плёнка с кадрами -->
+  <section class="reel" id="reel" hidden>
+    <header class="reel__top">
+      <span id="reel-set">I · Зимний сад</span>
+      <span id="reel-n">кадр 1 / 3</span>
+    </header>
+    <div class="reel__frames" id="frames"></div>
+    <p class="reel__hint" id="hint">Зажмите кадр — вино проявится в цвете.<br>Смахните — и узнаем, как вам.</p>
+  </section>
+
+  <!-- Титр (немое кино) -->
+  <section class="title" id="title" role="dialog" aria-modal="true" aria-live="polite" hidden>
+    <div class="title__card">
+      <svg class="title__orn" viewBox="0 0 320 420" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="6" y="6" width="308" height="408"/><rect x="14" y="14" width="292" height="392"/>
+        <path d="M14 54c20 0 40-20 40-40M306 54c-20 0-40-20-40-40M14 366c20 0 40 20 40 40M306 366c-20 0-40 20-40 40"/>
+        <path d="M120 26q40 14 80 0M120 394q40-14 80 0"/>
+      </svg>
+      <div class="title__in" id="title-in"></div>
+    </div>
+  </section>
+
+  <!-- Афиша со званием -->
+  <section class="poster" id="poster" hidden>
+    <p class="poster__k">Синематографъ «Иллюзионъ» представляетъ</p>
+    <p class="poster__pre">В главной роли — вы</p>
+    <h1 class="poster__t" id="p-title">—</h1>
+    <p class="poster__line" id="p-line"></p>
+    <figure class="poster__still">
+      <div class="poster__img" id="p-img"></div>
+      <figcaption id="p-cap"></figcaption>
+    </figure>
+    <p class="poster__text" id="p-text"></p>
+    <p class="poster__stats" id="p-stats"></p>
+    <nav class="poster__links" aria-label="Действия">
+      <button type="button" class="lnk" id="p-order">Заказать бокал вина вечера</button>
+      <a class="lnk" id="p-vk" href="#" target="_blank" rel="noopener">Поделиться ВКонтакте</a>
+      <a class="lnk" id="p-max" href="#" target="_blank" rel="noopener">Поделиться в MAX</a>
+      <button type="button" class="lnk" id="p-story">Картинка для сторис</button>
+      <button type="button" class="lnk" id="p-again">Другой сеанс</button>
+    </nav>
+    <p class="poster__note" id="p-note" aria-live="polite"></p>
+    <details class="credits"><summary>Фото бутылок</summary><ul id="credits"></ul></details>
+    <p class="legal">Чрезмерное употребление алкоголя вредит вашему здоровью</p>
+  </section>
+</main>
+
+<!-- Экран для бармена -->
+<section class="order" id="order" role="dialog" aria-modal="true" aria-labelledby="o-name" hidden>
+  <p class="order__k">Покажите бармену</p>
+  <div class="order__img" id="o-img"></div>
+  <h2 class="order__t" id="o-name">—</h2>
+  <p class="order__m" id="o-meta"></p>
+  <p class="order__p" id="o-price"></p>
+  <button type="button" class="lnk" id="o-close">Вернуться в зал</button>
+</section>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="js/data.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
